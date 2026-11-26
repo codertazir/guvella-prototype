@@ -81,8 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jovilla — Juice Shop in Al Jubail" },
-      { name: "description", content: "Jovilla juice shop in Al Huwaylat, Al Jubail." },
+      { title: "Guvella — Juices & Ice Cream in Al Jubail" },
+      { name: "description", content: "Guvella juices and ice cream in Al Huwaylat, Al Jubail." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
