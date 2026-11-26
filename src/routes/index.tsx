@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { Coffee, MapPin, Navigation, Clock, Leaf, Croissant } from "lucide-react";
+import { CupSoda as Coffee, MapPin, Navigation, Clock, Leaf, Citrus as Croissant } from "lucide-react";
 
 const MAPS_URL =
   "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
@@ -9,10 +9,10 @@ const EMBED = "https://www.google.com/maps?q=27.0972376,49.5724476&z=16&output=e
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Jovilla جوفيلا — Café in Al Huwaylat, Al Jubail" },
-      { name: "description", content: "Warm coffee, fresh bakes and a cozy corner in Al Huwaylat, Al Jubail." },
+      { title: "Jovilla جوفيلا — Juice Shop in Al Huwaylat, Al Jubail" },
+      { name: "description", content: "Fresh-squeezed juices, smoothies and cocktails in Al Huwaylat, Al Jubail." },
       { property: "og:title", content: "Jovilla جوفيلا — Al Jubail" },
-      { property: "og:description", content: "Warm coffee, fresh bakes and a cozy corner in Al Huwaylat, Al Jubail." },
+      { property: "og:description", content: "Fresh-squeezed juices, smoothies and cocktails in Al Huwaylat, Al Jubail." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -33,9 +33,9 @@ function useReveal() {
 }
 
 const items = [
-  { icon: Coffee, title: "Specialty coffee", text: "Carefully pulled espresso, pour-overs and Saudi coffee." },
-  { icon: Croissant, title: "Fresh bakes", text: "Pastries and sweets made to pair with every cup." },
-  { icon: Leaf, title: "Cozy space", text: "A calm spot to meet friends, work or slow down." },
+  { icon: Coffee, title: "Fresh juices", text: "Orange, mango, pomegranate and more — squeezed to order." },
+  { icon: Croissant, title: "Smoothies & cocktails", text: "Thick, fruity blends layered with fresh fruit and cream." },
+  { icon: Leaf, title: "Real fruit only", text: "Picked fresh daily, never from concentrate." },
 ];
 
 function Index() {
@@ -62,7 +62,7 @@ function Index() {
             </h1>
             <p className="mt-2 text-4xl text-accent animate-rise [animation-delay:.3s]" dir="rtl">جوفيلا</p>
             <p className="mt-6 max-w-md text-lg text-muted-foreground animate-rise [animation-delay:.45s]">
-              Warm cups, sweet moments and a cozy corner in the heart of Al Huwaylat.
+              Freshly squeezed juices, creamy smoothies and fruity cocktails in the heart of Al Huwaylat.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 animate-rise [animation-delay:.6s]">
               <a href={MAPS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft">
@@ -89,13 +89,13 @@ function Index() {
       <div className="overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-xl">
           {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i}>Jovilla ✦ جوفيلا ✦ Coffee ✦ قهوة ✦</span>
+            <span key={i}>Jovilla ✦ جوفيلا ✦ Fresh Juice ✦ عصير طازج ✦</span>
           ))}
         </div>
       </div>
 
       <section id="about" className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className="reveal font-display text-4xl text-primary md:text-5xl">Made to be savored</h2>
+        <h2 className="reveal font-display text-4xl text-primary md:text-5xl">Squeezed fresh, every time</h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {items.map(({ icon: Icon, title, text }, i) => (
             <div key={title} className="reveal group rounded-3xl border border-border bg-card p-8 transition duration-500 hover:-translate-y-2 hover:shadow-soft" style={{ transitionDelay: `${i * 120}ms` }}>
