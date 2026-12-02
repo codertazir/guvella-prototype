@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CupSoda, MapPin, Navigation, Clock, Leaf, Citrus, Phone, IceCreamCone } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { menu, hours, sizes, PHONE, type L } from "@/lib/menu";
 
 const MAPS_URL = "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
@@ -61,11 +62,12 @@ function useReveal(dep: unknown) {
 function Index() {
   const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
-    const s = localStorage.getItem("lang");
+    let s: string | null = null;
+    try { s = localStorage.getItem("lang"); } catch { /* Storage may be unavailable. */ }
     if (s === "ar" || s === "en") setLang(s);
   }, []);
   useEffect(() => {
-    localStorage.setItem("lang", lang);
+    try { localStorage.setItem("lang", lang); } catch { /* Switching still works without storage. */ }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
@@ -78,13 +80,13 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
           <span className="font-display text-2xl text-primary">{t(T.name)}</span>
           <div className="flex items-center gap-2">
-            <div className="relative flex rounded-full border border-border bg-card p-1 text-sm" role="group" aria-label="Language">
+            <div dir="ltr" className="relative flex rounded-full border border-border bg-card p-1 text-sm" role="group" aria-label="Language">
               <span className={`absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-primary transition-all duration-300 ${lang === "en" ? "start-1" : "start-1/2"}`} />
               {(["en", "ar"] as const).map((l) => (
-                <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
-                  className={`relative z-10 w-12 rounded-full py-1 transition-colors ${lang === l ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                <Button variant="ghost" size="sm" key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+                  className={`relative z-10 w-12 rounded-full py-1 transition-colors hover:bg-transparent ${lang === l ? "text-primary-foreground" : "text-muted-foreground"}`}>
                   {l === "en" ? "EN" : "عربي"}
-                </button>
+                </Button>
               ))}
             </div>
             <a href="#visit" className="hidden rounded-full bg-accent px-4 py-2 text-sm text-primary-foreground transition hover:scale-105 hover:shadow-soft sm:inline-block">
@@ -167,9 +169,9 @@ function Index() {
                       <ul className="space-y-2">
                         {g.items.map((it) => (
                           <li key={it.name.en} className="group">
-                            <div className="flex items-baseline justify-between gap-3">
+                            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                               <span className="font-bold transition group-hover:text-accent">{t(it.name)}</span>
-                              {it.kcal && <span className="shrink-0 text-xs text-muted-foreground" dir="ltr">{it.kcal} {t(T.kcal)}</span>}
+                              {it.kcal && <span className="text-xs text-muted-foreground" dir="ltr">{it.kcal.replace("per bottle", lang === "ar" ? "للعبوة" : "per bottle")} {t(T.kcal)}</span>}
                             </div>
                             {it.desc && <p className="text-sm text-accent/80">{t(it.desc)}</p>}
                           </li>

@@ -102,11 +102,11 @@ export const menu: Section[] = [
   },
 ];
 
-export const hours: { day: L; time: L }[] = [
+export const hours: { day: L; time: L }[] = ([
   ["Saturday", "السبت"], ["Sunday", "الأحد"], ["Monday", "الاثنين"], ["Tuesday", "الثلاثاء"],
   ["Wednesday", "الأربعاء"], ["Thursday", "الخميس"], ["Friday", "الجمعة"],
-].map(([en, ar]) => ({
-  day: { en: en!, ar: ar! },
+] satisfies [string, string][]).map(([en, ar]) => ({
+  day: { en, ar },
   time: en === "Friday" ? { en: "1 PM – 12 AM", ar: "١ ظهرًا – ١٢ منتصف الليل" } : { en: "9 AM – 12 AM", ar: "٩ صباحًا – ١٢ منتصف الليل" },
 }));
 
