@@ -111,3 +111,8 @@ export const hours: { day: L; time: L }[] = ([
 }));
 
 export const PHONE = "0577918740";
+export const INSTAGRAM = "https://instagram.com/guvella.sa";
+export const compactHours: { day: L; time: L }[] = [
+  { day: { en: "Sat–Thu", ar: "السبت–الخميس" }, time: { en: "9AM–12AM", ar: "٩ صباحًا–١٢ منتصف الليل" } },
+  { day: { en: "Friday", ar: "الجمعة" }, time: { en: "1PM – 12AM", ar: "١ ظهرًا – ١٢ منتصف الليل" } },
+];

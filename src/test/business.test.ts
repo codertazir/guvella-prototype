@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { hours, menu, PHONE } from "@/lib/menu";
+import { hours, compactHours, menu, PHONE, INSTAGRAM } from "@/lib/menu";
 
 describe("Guvella business details", () => {
+  it("links the supplied Instagram account", () => {
+    expect(INSTAGRAM).toBe("https://instagram.com/guvella.sa");
+  });
+  it("keeps the compact schedule aligned with the weekly hours", () => {
+    expect(compactHours.map(h => [h.day.en, h.time.en])).toEqual([
+      ["Sat–Thu", "9AM–12AM"], ["Friday", "1PM – 12AM"],
+    ]);
+  });
   it("uses the supplied phone number", () => {
     expect(PHONE).toBe("0577918740");
   });

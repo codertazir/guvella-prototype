@@ -31,3 +31,5 @@ use the editor.
 
 ## App structure
 - Keep bilingual menu data and weekly opening hours in a shared browser-safe module so both languages use the same prices and schedule.
+- Use measured header/category heights for sticky offsets and scroll-based navigation highlights so both languages and mobile layouts remain aligned.
+- Arrange menu categories in independent desktop columns and an ordered mobile grid so shorter categories do not inherit adjacent card heights.

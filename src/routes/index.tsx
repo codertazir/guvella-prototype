@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { CupSoda, MapPin, Navigation, Clock, Leaf, Citrus, Phone, IceCreamCone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CupSoda, MapPin, Navigation, Clock, Leaf, Citrus, Phone, IceCreamCone, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { menu, hours, sizes, PHONE, type L } from "@/lib/menu";
+import { menu, compactHours, sizes, PHONE, INSTAGRAM, type L } from "@/lib/menu";
 
 const MAPS_URL = "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
 const EMBED = "https://www.google.com/maps?q=27.0972376,49.5724476&z=16&output=embed";
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
 
 type Lang = "en" | "ar";
 const T = {
+  home: { en: "Home", ar: "الرئيسية" },
   visit: { en: "Visit us", ar: "زورونا" },
   tagline: { en: "Juices · Ice Cream · and more", ar: "عصائر · آيس كريم · والمزيد" },
   heroText: { en: "Fresh juices, creamy shakes, mojitos and fruit salads in the heart of Al Huwaylat.", ar: "عصائر طازجة، ميلك شيك، موهيتو وسلطات فواكه في قلب الحويلات." },
@@ -61,6 +62,45 @@ function useReveal(dep: unknown) {
 
 function Index() {
   const [lang, setLang] = useState<Lang>("en");
+  const [activeSection, setActiveSection] = useState("home");
+  const [activeCategories, setActiveCategories] = useState<number[]>([]);
+  const headerRef = useRef<HTMLElement>(null);
+  const categoryRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 80;
+      const categoryHeight = categoryRef.current?.getBoundingClientRect().height ?? 60;
+      document.documentElement.style.setProperty("--header-height", `${headerHeight}px`);
+      document.documentElement.style.setProperty("--category-height", `${categoryHeight}px`);
+      const line = headerHeight + 32;
+      const section = ["home", "menu", "visit"].filter(id => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top <= line;
+      }).at(-1);
+      setActiveSection(section ?? "home");
+      setActiveCategories(menu.flatMap((_, k) => {
+        const rect = document.getElementById(`sec-${k}`)?.getBoundingClientRect();
+        return rect && rect.bottom > headerHeight + categoryHeight + 12 && rect.top < window.innerHeight - 24 ? [k] : [];
+      }));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(onScroll);
+    if (headerRef.current) observer.observe(headerRef.current);
+    if (categoryRef.current) observer.observe(categoryRef.current);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [lang]);
   useEffect(() => {
     let s: string | null = null;
     try { s = localStorage.getItem("lang"); } catch { /* Storage may be unavailable. */ }
@@ -76,9 +116,16 @@ function Index() {
 
   return (
     <main className="overflow-x-hidden">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md animate-rise">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-          <span className="font-display text-2xl text-primary">{t(T.name)}</span>
+      <header ref={headerRef} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3">
+          <a href="#home" className="font-display text-2xl text-primary">{t(T.name)}</a>
+          <nav aria-label={lang === "en" ? "Page sections" : "أقسام الصفحة"} className="page-navigation order-3 flex w-full items-center justify-center gap-5 sm:order-none sm:w-auto">
+            {([ ["home", T.home], ["menu", T.menu], ["visit", T.visit] ] as const).map(([id, label]) => (
+              <Button key={id} asChild variant="ghost" className="section-link rounded-none px-1 hover:bg-transparent hover:text-primary">
+                <a href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} data-active={activeSection === id}>{t(label)}</a>
+              </Button>
+            ))}
+          </nav>
           <div className="flex items-center gap-2">
             <div dir="ltr" className="relative flex rounded-full border border-border bg-card p-1 text-sm" role="group" aria-label="Language">
               <span className={`absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-primary transition-all duration-300 ${lang === "en" ? "start-1" : "start-1/2"}`} />
@@ -89,16 +136,14 @@ function Index() {
                 </Button>
               ))}
             </div>
-            <a href="#visit" className="hidden rounded-full bg-accent px-4 py-2 text-sm text-primary-foreground transition hover:scale-105 hover:shadow-soft sm:inline-block">
-              {t(T.visit)}
-            </a>
+            <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10 hover:text-primary">
+              <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><Instagram /></a>
+            </Button>
           </div>
         </div>
       </header>
 
-      <section className="relative flex min-h-screen items-center bg-warm px-5 pt-24">
-        <div className="pointer-events-none absolute end-6 top-32 h-28 w-28 rounded-full bg-accent/30 blur-2xl animate-floaty" />
-        <div className="pointer-events-none absolute bottom-24 start-4 h-40 w-40 rounded-full bg-primary/20 blur-3xl animate-floaty [animation-delay:2s]" />
+      <section id="home" className="relative flex min-h-screen items-center bg-warm px-5 pt-32 pb-12">
         <div key={lang} className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <div>
             <p className="animate-rise text-sm tracking-[0.2em] text-muted-foreground">{t(T.tagline)}</p>
@@ -143,17 +188,20 @@ function Index() {
         </div>
       </section>
 
-      <section id="menu" className="bg-card px-5 py-20">
+      <section id="menu" className="page-section bg-card px-5 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="reveal text-center font-display text-4xl text-primary md:text-5xl">{t(T.menu)}</h2>
-          <nav className="reveal sticky top-16 z-40 -mx-5 mt-8 flex gap-2 overflow-x-auto bg-card/90 px-5 py-3 backdrop-blur">
+          <nav ref={categoryRef} aria-label={lang === "en" ? "Menu categories" : "أقسام المنيو"} className="category-navigation sticky z-40 -mx-5 mt-8 flex items-center gap-2 overflow-x-auto border-b border-border bg-card/95 px-5 py-3 backdrop-blur">
             {menu.map((s, k) => (
-              <a key={s.title.en} href={`#sec-${k}`} className="shrink-0 rounded-full border border-border px-4 py-1.5 text-sm transition hover:bg-accent hover:text-primary-foreground">{t(s.title)}</a>
+              <Button asChild variant="outline" key={s.title.en} className={`category-tab shrink-0 rounded-full px-4 ${activeCategories.includes(k) && activeSection === "menu" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-transparent hover:border-primary hover:bg-primary/10 hover:text-primary"}`}>
+                <a href={`#sec-${k}`} aria-current={activeCategories.includes(k) && activeSection === "menu" ? "location" : undefined}>{t(s.title)}</a>
+              </Button>
             ))}
           </nav>
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            {menu.map((s, k) => (
-              <div key={s.title.en} id={`sec-${k}`} className="reveal scroll-mt-32 rounded-3xl border border-border bg-background p-6 transition duration-500 hover:shadow-soft">
+          <div className="menu-columns mt-8 grid items-start gap-8 md:grid-cols-2">
+            {[0, 1].map(column => <div key={column} className="menu-column space-y-8">
+            {menu.map((s, k) => k % 2 === column && (
+              <div key={s.title.en} id={`sec-${k}`} className="menu-category reveal rounded-3xl border border-border bg-background p-6 transition duration-500 hover:shadow-soft">
                 <h3 className={`rounded-full px-5 py-2 text-center font-bold tracking-wide text-primary-foreground ${k % 2 ? "bg-accent" : "bg-primary"}`}>{t(s.title)}</h3>
                 {s.note && <p className="mt-3 text-center text-sm text-muted-foreground">{t(s.note)}</p>}
                 <div className="mt-4 space-y-5">
@@ -182,12 +230,13 @@ function Index() {
                 </div>
               </div>
             ))}
+            </div>)}
           </div>
           <p className="mt-8 text-center text-xs text-muted-foreground">{t(T.note)}</p>
         </div>
       </section>
 
-      <section id="visit" className="bg-secondary px-5 py-20">
+      <section id="visit" className="page-section bg-secondary px-5 py-20">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
           <div className="reveal">
             <h2 className="font-display text-4xl text-primary md:text-5xl">{t(T.come)}</h2>
@@ -198,12 +247,15 @@ function Index() {
             <div className="mt-6 rounded-2xl bg-card p-5">
               <p className="mb-3 flex items-center gap-2 font-bold"><Clock className="h-5 w-5 text-accent" /> {t(T.hours)}</p>
               <ul className="space-y-1 text-sm">
-                {hours.map((h) => (
+                {compactHours.map((h) => (
                   <li key={h.day.en} className="flex justify-between gap-4"><span>{t(h.day)}</span><span className="text-muted-foreground">{t(h.time)}</span></li>
                 ))}
               </ul>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild variant="outline" size="lg" className="rounded-full">
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram /> @guvella.sa</a>
+              </Button>
               <a href={MAPS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft">
                 <Navigation className="h-4 w-4" /> {t(T.open)}
               </a>
