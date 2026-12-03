@@ -74,7 +74,8 @@ function Index() {
       document.documentElement.style.setProperty("--header-height", `${headerHeight}px`);
       document.documentElement.style.setProperty("--category-height", `${categoryHeight}px`);
       const line = headerHeight + 32;
-      const section = ["home", "menu", "visit"].filter(id => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const section = atBottom ? "visit" : ["home", "menu", "visit"].filter(id => {
         const rect = document.getElementById(id)?.getBoundingClientRect();
         return rect && rect.top <= line;
       }).at(-1);
@@ -115,7 +116,7 @@ function Index() {
   const t = (x: L) => x[lang];
 
   return (
-    <main className="overflow-x-hidden">
+    <main className="overflow-x-clip">
       <header ref={headerRef} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3">
           <a href="#home" className="font-display text-2xl text-primary">{t(T.name)}</a>
