@@ -1,19 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { CupSoda, MapPin, Navigation, Clock, Leaf, Citrus, Phone, IceCreamCone, Instagram } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  CupSoda,
+  MapPin,
+  Navigation,
+  Clock,
+  Citrus,
+  Phone,
+  IceCreamCone,
+  Instagram,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { menu, compactHours, sizes, PHONE, INSTAGRAM, type L } from "@/lib/menu";
+import shopAsset from "@/assets/guvella-shop.png.asset.json";
+import logoAsset from "@/assets/guvella-logo.png.asset.json";
 
-const MAPS_URL = "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
+const MAPS_URL =
+  "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
 const EMBED = "https://www.google.com/maps?q=27.0972376,49.5724476&z=16&output=embed";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Guvella جوفيلا — Juices & Ice Cream in Al Jubail" },
-      { name: "description", content: "Fresh juices, mojitos, fruit salads, shakes and ice cream in Al Huwaylat, Al Jubail." },
+      {
+        name: "description",
+        content:
+          "Fresh juices, mojitos, fruit salads, shakes and ice cream in Al Huwaylat, Al Jubail.",
+      },
       { property: "og:title", content: "Guvella جوفيلا — Al Jubail" },
-      { property: "og:description", content: "Fresh juices, mojitos, fruit salads, shakes and ice cream in Al Huwaylat, Al Jubail." },
+      {
+        property: "og:description",
+        content:
+          "Fresh juices, mojitos, fruit salads, shakes and ice cream in Al Huwaylat, Al Jubail.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,34 +48,94 @@ type Lang = "en" | "ar";
 const T = {
   home: { en: "Home", ar: "الرئيسية" },
   visit: { en: "Visit us", ar: "زورونا" },
+  location: { en: "Al Huwaylat · Al Jubail", ar: "الحويلات · الجبيل" },
   tagline: { en: "Juices · Ice Cream · and more", ar: "عصائر · آيس كريم · والمزيد" },
-  heroText: { en: "Fresh juices, creamy shakes, mojitos and fruit salads in the heart of Al Huwaylat.", ar: "عصائر طازجة، ميلك شيك، موهيتو وسلطات فواكه في قلب الحويلات." },
+  heroText: {
+    en: "Fresh juices, creamy shakes, mojitos and fruit salads, made to order in the heart of Al Huwaylat.",
+    ar: "عصائر طازجة، ميلك شيك، موهيتو وسلطات فواكه تُحضّر عند الطلب في قلب الحويلات.",
+  },
   directions: { en: "Get directions", ar: "الاتجاهات" },
-  seeMenu: { en: "See the menu", ar: "شاهد المنيو" },
+  seeMenu: { en: "Explore the menu", ar: "اكتشف المنيو" },
   call: { en: "Call us", ar: "اتصل بنا" },
   menu: { en: "Our Menu", ar: "المنيو" },
   kcal: { en: "kcal", ar: "سعرة" },
   sar: { en: "SAR", ar: "ر.س" },
-  note: { en: "Calories are estimates, listed in the same size order as the prices.", ar: "السعرات تقديرية وبنفس ترتيب الأحجام والأسعار." },
+  note: {
+    en: "Calories are estimates, listed in the same size order as the prices.",
+    ar: "السعرات تقديرية وبنفس ترتيب الأحجام والأسعار.",
+  },
   come: { en: "Come say hi", ar: "تفضلوا بزيارتنا" },
-  address: { en: "Al Huwaylat, Al Jubail 31961, Saudi Arabia", ar: "الحويلات، الجبيل 31961، السعودية" },
+  address: {
+    en: "Al Huwaylat, Al Jubail 31961, Saudi Arabia",
+    ar: "الحويلات، الجبيل 31961، السعودية",
+  },
   hours: { en: "Opening hours", ar: "أوقات العمل" },
   open: { en: "Open in Google Maps", ar: "افتح في خرائط جوجل" },
   name: { en: "Guvella", ar: "جوفيلا" },
-  marquee: { en: "Good vibes ✦ Fresh flavors ✦ Sweet moments ✦", ar: "أجواء حلوة ✦ نكهات طازجة ✦ لحظات سعيدة ✦" },
+  fresh: { en: "Blended fresh, served happy", ar: "طازج ومنعش، مع كل كوب" },
+  shopPhoto: {
+    en: "Inside the Guvella juice shop in Al Jubail",
+    ar: "داخل محل جوفيلا للعصائر في الجبيل",
+  },
+  logo: { en: "Guvella juices and ice cream logo", ar: "شعار جوفيلا للعصائر والآيس كريم" },
+  madeFresh: { en: "Made fresh", ar: "طازج يوميًا" },
+  skipMenu: { en: "Skip menu", ar: "تخطي المنيو" },
+  backTop: { en: "Back to top", ar: "العودة للأعلى" },
+  menuShortcuts: { en: "Menu scroll shortcuts", ar: "اختصارات تصفح المنيو" },
 } satisfies Record<string, L>;
 
 const features = [
-  { icon: Citrus, t: { en: "Fresh juices", ar: "عصائر طازجة" }, d: { en: "Real fruit, squeezed and blended to order.", ar: "فواكه حقيقية تُعصر وتُخلط عند الطلب." } },
-  { icon: CupSoda, t: { en: "Shakes & mojitos", ar: "شيك وموهيتو" }, d: { en: "Creamy milkshakes, protein shakes and fizzy mojitos.", ar: "ميلك شيك، بروتين شيك وموهيتو منعش." } },
-  { icon: IceCreamCone, t: { en: "Ice cream & salads", ar: "آيس كريم وسلطات" }, d: { en: "Fruit salads and daily ice cream flavors.", ar: "سلطات فواكه ونكهات آيس كريم يومية." } },
+  {
+    icon: Citrus,
+    t: { en: "Fresh juices", ar: "عصائر طازجة" },
+    d: {
+      en: "Real fruit, squeezed and blended to order.",
+      ar: "فواكه حقيقية تُعصر وتُخلط عند الطلب.",
+    },
+  },
+  {
+    icon: CupSoda,
+    t: { en: "Shakes & mojitos", ar: "شيك وموهيتو" },
+    d: {
+      en: "Creamy milkshakes, protein shakes and fizzy mojitos.",
+      ar: "ميلك شيك، بروتين شيك وموهيتو منعش.",
+    },
+  },
+  {
+    icon: IceCreamCone,
+    t: { en: "Ice cream & salads", ar: "آيس كريم وسلطات" },
+    d: {
+      en: "Fruit salads and daily ice cream flavors.",
+      ar: "سلطات فواكه ونكهات آيس كريم يومية.",
+    },
+  },
+];
+
+const stripItems: L[] = [
+  { en: "Fresh juices", ar: "عصائر طازجة" },
+  { en: "Creamy shakes", ar: "ميلك شيك غني" },
+  { en: "Fruit salads", ar: "سلطات فواكه" },
+  { en: "Fizzy mojitos", ar: "موهيتو منعش" },
+  { en: "Ice cream", ar: "آيس كريم" },
+  { en: "Protein shakes", ar: "بروتين شيك" },
+  { en: "Gathering boxes", ar: "بوكسات التجمعات" },
+  { en: "Made in Al Jubail", ar: "صنع بحب في الجبيل" },
+];
+
+// Independent desktop columns keep cards compact; CSS restores menu order on mobile.
+const desktopColumns = [
+  [0, 2, 6],
+  [1, 3, 4, 5, 7],
 ];
 
 function useReveal(dep: unknown) {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal:not(.in)");
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      (es) =>
+        es.forEach(
+          (e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target)),
+        ),
       { threshold: 0.1 },
     );
     els.forEach((el) => io.observe(el));
@@ -65,25 +148,44 @@ function Index() {
   const [activeSection, setActiveSection] = useState("home");
   const [activeCategories, setActiveCategories] = useState<number[]>([]);
   const headerRef = useRef<HTMLElement>(null);
+  const sectionNavRef = useRef<HTMLElement>(null);
   const categoryRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     let frame = 0;
     const update = () => {
       const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 80;
       const categoryHeight = categoryRef.current?.getBoundingClientRect().height ?? 60;
+      const sectionNavHeight = sectionNavRef.current?.getBoundingClientRect().height ?? 48;
       document.documentElement.style.setProperty("--header-height", `${headerHeight}px`);
       document.documentElement.style.setProperty("--category-height", `${categoryHeight}px`);
-      const line = headerHeight + 32;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const section = atBottom ? "visit" : ["home", "menu", "visit"].filter(id => {
-        const rect = document.getElementById(id)?.getBoundingClientRect();
-        return rect && rect.top <= line;
-      }).at(-1);
+      document.documentElement.style.setProperty(
+        "--section-navigation-height",
+        `${sectionNavHeight}px`,
+      );
+      const line = headerHeight + (window.innerWidth < 640 ? sectionNavHeight + 32 : 32);
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const section = atBottom
+        ? "visit"
+        : ["home", "menu", "visit"]
+            .filter((id) => {
+              const rect = document.getElementById(id)?.getBoundingClientRect();
+              return rect && rect.top <= line;
+            })
+            .at(-1);
       setActiveSection(section ?? "home");
-      setActiveCategories(menu.flatMap((_, k) => {
-        const rect = document.getElementById(`sec-${k}`)?.getBoundingClientRect();
-        return rect && rect.bottom > headerHeight + categoryHeight + 12 && rect.top < window.innerHeight - 24 ? [k] : [];
-      }));
+      const mobileNavClearance = window.innerWidth < 640 ? sectionNavHeight + 12 : 0;
+      setActiveCategories(
+        menu.flatMap((_, k) => {
+          const rect = document.getElementById(`sec-${k}`)?.getBoundingClientRect();
+          return rect &&
+            rect.bottom > headerHeight + categoryHeight + mobileNavClearance + 12 &&
+            rect.top < window.innerHeight - 24
+            ? [k]
+            : [];
+        }),
+      );
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -91,6 +193,7 @@ function Index() {
     };
     const observer = new ResizeObserver(onScroll);
     if (headerRef.current) observer.observe(headerRef.current);
+    if (sectionNavRef.current) observer.observe(sectionNavRef.current);
     if (categoryRef.current) observer.observe(categoryRef.current);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -102,87 +205,231 @@ function Index() {
       window.removeEventListener("resize", onScroll);
     };
   }, [lang]);
+
   useEffect(() => {
-    let s: string | null = null;
-    try { s = localStorage.getItem("lang"); } catch { /* Storage may be unavailable. */ }
-    if (s === "ar" || s === "en") setLang(s);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("lang");
+    } catch {
+      /* Storage may be unavailable. */
+    }
+    if (saved === "ar" || saved === "en") setLang(saved);
   }, []);
+
   useEffect(() => {
-    try { localStorage.setItem("lang", lang); } catch { /* Switching still works without storage. */ }
+    try {
+      localStorage.setItem("lang", lang);
+    } catch {
+      /* Switching still works without storage. */
+    }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
+
   useReveal(lang);
   const t = (x: L) => x[lang];
 
   return (
     <main className="overflow-x-clip">
-      <header ref={headerRef} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3">
-          <a href="#home" className="font-display text-2xl text-primary">{t(T.name)}</a>
-          <nav aria-label={lang === "en" ? "Page sections" : "أقسام الصفحة"} className="page-navigation order-3 flex w-full items-center justify-center gap-5 sm:order-none sm:w-auto">
-            {([ ["home", T.home], ["menu", T.menu], ["visit", T.visit] ] as const).map(([id, label]) => (
-              <Button key={id} asChild variant="ghost" className="section-link rounded-none px-1 hover:bg-transparent hover:text-primary">
-                <a href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} data-active={activeSection === id}>{t(label)}</a>
+      <header
+        ref={headerRef}
+        className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md"
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 sm:flex sm:justify-between">
+          <a
+            href="#home"
+            className={`min-w-0 truncate text-primary ${lang === "en" ? "font-brand text-3xl" : "font-display text-2xl"}`}
+          >
+            {t(T.name)}
+          </a>
+          <nav
+            ref={sectionNavRef}
+            aria-label={lang === "en" ? "Page sections" : "أقسام الصفحة"}
+            className="page-navigation fixed left-1/2 top-[calc(var(--header-height)+12px)] z-40 flex -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-border bg-background/95 p-1.5 shadow-soft backdrop-blur-md sm:static sm:z-auto sm:translate-x-0 sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
+          >
+            {(
+              [
+                ["home", T.home],
+                ["menu", T.menu],
+                ["visit", T.visit],
+              ] as const
+            ).map(([id, label]) => (
+              <Button
+                key={id}
+                asChild
+                variant="ghost"
+                className="section-link rounded-full px-3 hover:bg-transparent hover:text-primary sm:rounded-none sm:px-1"
+              >
+                <a
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  data-active={activeSection === id}
+                >
+                  {t(label)}
+                </a>
               </Button>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
-            <div dir="ltr" className="relative flex rounded-full border border-border bg-card p-1 text-sm" role="group" aria-label="Language">
-              <span className={`absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-primary transition-all duration-300 ${lang === "en" ? "start-1" : "start-1/2"}`} />
+          <div className="flex shrink-0 items-center gap-2">
+            <div
+              dir="ltr"
+              className="relative flex rounded-full border border-border bg-card p-1 text-sm"
+              role="group"
+              aria-label="Language"
+            >
+              <span
+                className={`absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-primary transition-all duration-300 ${lang === "en" ? "start-1" : "start-1/2"}`}
+              />
               {(["en", "ar"] as const).map((l) => (
-                <Button variant="ghost" size="sm" key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
-                  className={`relative z-10 w-12 rounded-full py-1 transition-colors hover:bg-transparent ${lang === l ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  key={l}
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`relative z-10 w-10 rounded-full px-0 py-1 transition-colors hover:bg-transparent sm:w-12 ${lang === l ? "text-primary-foreground" : "text-muted-foreground"}`}
+                >
                   {l === "en" ? "EN" : "عربي"}
                 </Button>
               ))}
             </div>
-            <Button asChild variant="ghost" size="icon" className="text-primary hover:bg-primary/10 hover:text-primary">
-              <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><Instagram /></a>
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="shrink-0 text-primary hover:bg-primary/10 hover:text-primary"
+            >
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <Instagram />
+              </a>
             </Button>
           </div>
         </div>
       </header>
 
-      <section id="home" className="relative flex min-h-screen items-center bg-warm px-5 pt-32 pb-12">
-        <div key={lang} className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-          <div>
-            <p className="animate-rise text-sm tracking-[0.2em] text-muted-foreground">{t(T.tagline)}</p>
-            <h1 className="mt-4 font-display text-6xl leading-none text-primary md:text-8xl animate-rise [animation-delay:.15s]">{t(T.name)}</h1>
-            <p className="mt-2 text-3xl text-accent animate-rise [animation-delay:.3s]">{lang === "en" ? "جوفيلا" : "Guvella"}</p>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground animate-rise [animation-delay:.45s]">{t(T.heroText)}</p>
-            <div className="mt-8 flex flex-wrap gap-3 animate-rise [animation-delay:.6s]">
-              <a href="#menu" className="rounded-full bg-primary px-6 py-3 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft">{t(T.seeMenu)}</a>
-              <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 transition hover:-translate-y-0.5 hover:bg-secondary">
+      <section
+        id="home"
+        className="page-section relative isolate flex min-h-[100svh] items-center overflow-hidden bg-warm px-5 pb-24 pt-36 md:pb-20 md:pt-32"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -start-24 top-1/4 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -end-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+        />
+        <div
+          key={lang}
+          className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)]"
+        >
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-bold tracking-[0.16em] text-muted-foreground animate-rise">
+              <MapPin className="h-4 w-4 shrink-0 text-accent" /> {t(T.location)}
+            </p>
+            <h1
+              className={`mt-5 text-primary animate-rise [animation-delay:.12s] ${lang === "en" ? "brand-word font-brand text-[clamp(4.8rem,10vw,8.5rem)] leading-[.9]" : "font-display text-7xl leading-none md:text-9xl"}`}
+            >
+              {t(T.name)}
+            </h1>
+            <p className="mt-3 text-3xl text-accent animate-rise [animation-delay:.24s]">
+              {lang === "en" ? "جوفيلا" : "Guvella"}
+            </p>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground animate-rise [animation-delay:.36s] md:text-xl">
+              {t(T.heroText)}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 animate-rise [animation-delay:.48s]">
+              <a
+                href="#menu"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft"
+              >
+                {t(T.seeMenu)} <ArrowDown className="h-4 w-4" />
+              </a>
+              <a
+                href={`tel:${PHONE}`}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3 transition hover:-translate-y-0.5 hover:bg-secondary"
+              >
                 <Phone className="h-4 w-4" /> <span dir="ltr">{PHONE}</span>
               </a>
             </div>
+            <p className="mt-7 flex items-center gap-2 text-sm font-bold text-primary animate-rise [animation-delay:.6s]">
+              <Sparkles className="h-4 w-4 text-accent" /> {t(T.fresh)}
+            </p>
           </div>
-          <div className="relative mx-auto animate-rise [animation-delay:.4s]">
-            <div className="absolute -top-14 left-1/2 flex -translate-x-1/2 gap-3">
-              {[0, 0.8, 1.6].map((d) => (
-                <span key={d} className="h-10 w-3 rounded-full bg-accent/40 blur-sm animate-steam" style={{ animationDelay: `${d}s` }} />
-              ))}
+
+          <div className="relative mx-auto w-full max-w-xl animate-rise [animation-delay:.3s]">
+            <div
+              aria-hidden="true"
+              className="absolute -end-5 -top-7 h-24 w-24 rounded-full border-[18px] border-accent/25 animate-floaty"
+            />
+            <div className="hero-photo relative min-h-[430px] overflow-hidden rounded-[2.5rem] border border-border bg-secondary shadow-soft md:min-h-[560px]">
+              <img
+                src={shopAsset.url}
+                alt={t(T.shopPhoto)}
+                className="absolute inset-0 h-full w-full object-cover object-center transition duration-1000 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-transparent to-transparent" />
+              <div className="absolute bottom-6 end-6 start-36 flex items-end justify-between gap-4 text-primary-foreground md:start-40">
+                <div className="min-w-0">
+                  <p className="text-sm opacity-80">{t(T.location)}</p>
+                  <p className="mt-1 font-display text-2xl">{t(T.tagline)}</p>
+                </div>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                  <CupSoda className="h-6 w-6" />
+                </span>
+              </div>
             </div>
-            <div className="flex h-64 w-64 items-center justify-center rounded-full bg-secondary shadow-soft md:h-80 md:w-80 animate-floaty">
-              <CupSoda className="h-28 w-28 text-accent" strokeWidth={1.2} />
+            <div className="absolute -bottom-8 -start-3 h-32 w-32 rounded-full border-8 border-background bg-card shadow-soft md:-start-10 md:h-40 md:w-40 animate-floaty">
+              <img src={logoAsset.url} alt="" className="h-full w-full rounded-full object-cover" />
+            </div>
+            <div className="absolute -top-5 start-6 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-primary shadow-soft">
+              <Sparkles className="h-4 w-4 text-accent" /> {t(T.madeFresh)}
             </div>
           </div>
         </div>
       </section>
 
-      <div className="overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground" dir="ltr">
-        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-xl">
-          {Array.from({ length: 10 }).map((_, k) => <span key={k}>{t(T.marquee)}</span>)}
+      <div
+        className="overflow-hidden border-y border-primary/20 bg-primary py-5 text-primary-foreground"
+        dir="ltr"
+      >
+        <div className="flex w-max animate-marquee items-center gap-12 whitespace-nowrap md:gap-16">
+          {[0, 1].map((group) => (
+            <div
+              key={group}
+              aria-hidden={group === 1}
+              className="flex items-center gap-12 md:gap-16"
+            >
+              {stripItems.map((item) => (
+                <span
+                  key={item.en}
+                  className="flex items-center gap-12 font-display text-xl md:gap-16 md:text-2xl"
+                >
+                  <span>{t(item)}</span>
+                  <Sparkles aria-hidden="true" className="h-5 w-5 text-accent" />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid gap-6 md:grid-cols-3">
-          {features.map(({ icon: Icon, t: ti, d }, k) => (
-            <div key={ti.en} className="reveal group rounded-3xl border border-border bg-card p-8 transition duration-500 hover:-translate-y-2 hover:shadow-soft" style={{ transitionDelay: `${k * 120}ms` }}>
+          {features.map(({ icon: Icon, t: title, d }, k) => (
+            <div
+              key={title.en}
+              className="reveal group rounded-3xl border border-border bg-card p-8 transition duration-500 hover:-translate-y-2 hover:shadow-soft"
+              style={{ transitionDelay: `${k * 120}ms` }}
+            >
               <Icon className="h-10 w-10 text-accent transition duration-500 group-hover:rotate-12 group-hover:scale-110" />
-              <h3 className="mt-6 font-display text-2xl">{t(ti)}</h3>
+              <h3 className="mt-6 font-display text-2xl">{t(title)}</h3>
               <p className="mt-2 text-muted-foreground">{t(d)}</p>
             </div>
           ))}
@@ -191,89 +438,215 @@ function Index() {
 
       <section id="menu" className="page-section bg-card px-5 py-20">
         <div className="mx-auto max-w-6xl">
-          <h2 className="reveal text-center font-display text-4xl text-primary md:text-5xl">{t(T.menu)}</h2>
-          <nav ref={categoryRef} aria-label={lang === "en" ? "Menu categories" : "أقسام المنيو"} className="category-navigation sticky z-40 -mx-5 mt-8 flex items-center gap-2 overflow-x-auto border-b border-border bg-card/95 px-5 py-3 backdrop-blur">
+          <h2 className="reveal text-center font-display text-4xl text-primary md:text-5xl">
+            {t(T.menu)}
+          </h2>
+          <nav
+            ref={categoryRef}
+            aria-label={lang === "en" ? "Menu categories" : "أقسام المنيو"}
+            className="category-navigation sticky z-30 -mx-5 mt-8 flex items-center gap-2 overflow-x-auto border-b border-border bg-card/95 px-5 py-3 backdrop-blur"
+          >
             {menu.map((s, k) => (
-              <Button asChild variant="outline" key={s.title.en} className={`category-tab shrink-0 rounded-full px-4 ${activeCategories.includes(k) && activeSection === "menu" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-transparent hover:border-primary hover:bg-primary/10 hover:text-primary"}`}>
-                <a href={`#sec-${k}`} aria-current={activeCategories.includes(k) && activeSection === "menu" ? "location" : undefined}>{t(s.title)}</a>
+              <Button
+                asChild
+                variant="outline"
+                key={s.title.en}
+                className={`category-tab shrink-0 rounded-full px-4 ${activeCategories.includes(k) && activeSection === "menu" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-transparent hover:border-primary hover:bg-primary/10 hover:text-primary"}`}
+              >
+                <a
+                  href={`#sec-${k}`}
+                  aria-current={
+                    activeCategories.includes(k) && activeSection === "menu"
+                      ? "location"
+                      : undefined
+                  }
+                >
+                  {t(s.title)}
+                </a>
               </Button>
             ))}
           </nav>
           <div className="menu-columns mt-8 grid items-start gap-8 md:grid-cols-2">
-            {[0, 1].map(column => <div key={column} className="menu-column space-y-8">
-            {menu.map((s, k) => k % 2 === column && (
-              <div key={s.title.en} id={`sec-${k}`} className="menu-category reveal rounded-3xl border border-border bg-background p-6 transition duration-500 hover:shadow-soft">
-                <h3 className={`rounded-full px-5 py-2 text-center font-bold tracking-wide text-primary-foreground ${k % 2 ? "bg-accent" : "bg-primary"}`}>{t(s.title)}</h3>
-                {s.note && <p className="mt-3 text-center text-sm text-muted-foreground">{t(s.note)}</p>}
-                <div className="mt-4 space-y-5">
-                  {s.groups.map((g, gi) => (
-                    <div key={gi} className="border-s-2 border-primary/30 ps-4">
-                      <div className="mb-2 flex flex-wrap gap-2">
-                        {g.prices.map(([sz, p]) => (
-                          <span key={sz} className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-accent">
-                            {sizes[sz][lang] && `${sizes[sz][lang]} · `}{p} {t(T.sar)}
-                          </span>
+            {desktopColumns.map((indices, column) => (
+              <div key={column} className="menu-column space-y-8">
+                {indices.map((k) => {
+                  const s = menu[k];
+                  if (!s) return null;
+                  return (
+                    <div
+                      key={s.title.en}
+                      id={`sec-${k}`}
+                      className="menu-category reveal rounded-3xl border border-border bg-background p-6 transition duration-500 hover:shadow-soft"
+                    >
+                      <h3 className="rounded-full bg-primary px-5 py-2 text-center font-bold tracking-wide text-primary-foreground">
+                        {t(s.title)}
+                      </h3>
+                      {s.note && (
+                        <p className="mt-3 text-center text-sm text-muted-foreground">
+                          {t(s.note)}
+                        </p>
+                      )}
+                      <div className="mt-4 space-y-5">
+                        {s.groups.map((g, gi) => (
+                          <div key={gi} className="border-s-2 border-primary/30 ps-4">
+                            <div className="mb-2 flex flex-wrap gap-2">
+                              {g.prices.map(([sz, p]) => (
+                                <span
+                                  key={sz}
+                                  className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-accent"
+                                >
+                                  {sizes[sz][lang] && `${sizes[sz][lang]} · `}
+                                  {p} {t(T.sar)}
+                                </span>
+                              ))}
+                            </div>
+                            <ul className="space-y-2">
+                              {g.items.map((it) => (
+                                <li key={it.name.en} className="group">
+                                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <span className="font-bold transition group-hover:text-accent">
+                                      {t(it.name)}
+                                    </span>
+                                    {it.kcal && (
+                                      <span className="text-xs text-muted-foreground" dir="ltr">
+                                        {it.kcal.replace(
+                                          "per bottle",
+                                          lang === "ar" ? "للعبوة" : "per bottle",
+                                        )}{" "}
+                                        {t(T.kcal)}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {it.desc && (
+                                    <p className="text-sm text-accent/80">{t(it.desc)}</p>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         ))}
                       </div>
-                      <ul className="space-y-2">
-                        {g.items.map((it) => (
-                          <li key={it.name.en} className="group">
-                            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                              <span className="font-bold transition group-hover:text-accent">{t(it.name)}</span>
-                              {it.kcal && <span className="text-xs text-muted-foreground" dir="ltr">{it.kcal.replace("per bottle", lang === "ar" ? "للعبوة" : "per bottle")} {t(T.kcal)}</span>}
-                            </div>
-                            {it.desc && <p className="text-sm text-accent/80">{t(it.desc)}</p>}
-                          </li>
-                        ))}
-                      </ul>
                     </div>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             ))}
-            </div>)}
           </div>
           <p className="mt-8 text-center text-xs text-muted-foreground">{t(T.note)}</p>
         </div>
       </section>
 
+      {activeSection === "menu" && (
+        <nav
+          aria-label={t(T.menuShortcuts)}
+          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
+        >
+          <div className="flex max-w-[calc(100vw-24px)] items-center gap-1 rounded-full border border-border bg-background/95 p-1.5 shadow-soft backdrop-blur-md animate-rise">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="rounded-full px-3 text-xs hover:bg-primary/10 hover:text-primary sm:px-4 sm:text-sm"
+            >
+              <a href="#visit">
+                <ArrowDown /> {t(T.skipMenu)}
+              </a>
+            </Button>
+            <span aria-hidden="true" className="h-5 w-px bg-border" />
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="rounded-full px-3 text-xs hover:bg-primary/10 hover:text-primary sm:px-4 sm:text-sm"
+            >
+              <a href="#home">
+                <ArrowUp /> {t(T.backTop)}
+              </a>
+            </Button>
+          </div>
+        </nav>
+      )}
+
       <section id="visit" className="page-section bg-secondary px-5 py-20">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
-          <div className="reveal">
+          <div className="reveal min-w-0">
             <h2 className="font-display text-4xl text-primary md:text-5xl">{t(T.come)}</h2>
             <ul className="mt-8 space-y-4 text-lg">
-              <li className="flex gap-3"><MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" /> {t(T.address)}</li>
-              <li className="flex gap-3"><Phone className="mt-1 h-5 w-5 shrink-0 text-accent" /> <a href={`tel:${PHONE}`} dir="ltr" className="hover:text-accent">{PHONE}</a></li>
+              <li className="flex gap-3">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" /> {t(T.address)}
+              </li>
+              <li className="flex gap-3">
+                <Phone className="mt-1 h-5 w-5 shrink-0 text-accent" />{" "}
+                <a href={`tel:${PHONE}`} dir="ltr" className="hover:text-accent">
+                  {PHONE}
+                </a>
+              </li>
             </ul>
             <div className="mt-6 rounded-2xl bg-card p-5">
-              <p className="mb-3 flex items-center gap-2 font-bold"><Clock className="h-5 w-5 text-accent" /> {t(T.hours)}</p>
+              <p className="mb-3 flex items-center gap-2 font-bold">
+                <Clock className="h-5 w-5 text-accent" /> {t(T.hours)}
+              </p>
               <ul className="space-y-1 text-sm">
                 {compactHours.map((h) => (
-                  <li key={h.day.en} className="flex justify-between gap-4"><span>{t(h.day)}</span><span className="text-muted-foreground">{t(h.time)}</span></li>
+                  <li key={h.day.en} className="flex justify-between gap-4">
+                    <span>{t(h.day)}</span>
+                    <span className="text-muted-foreground">{t(h.time)}</span>
+                  </li>
                 ))}
               </ul>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild variant="outline" size="lg" className="rounded-full">
-                <a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram /> @guvella.sa</a>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="col-span-2 w-full rounded-full bg-card"
+              >
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer">
+                  <Instagram /> @guvella.sa
+                </a>
               </Button>
-              <a href={MAPS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft">
-                <Navigation className="h-4 w-4" /> {t(T.open)}
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-primary px-3 py-3 text-center text-sm font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft sm:px-5 sm:text-base"
+              >
+                <Navigation className="h-4 w-4 shrink-0" /> <span>{t(T.open)}</span>
               </a>
-              <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-soft">
-                <Phone className="h-4 w-4" /> {t(T.call)}
+              <a
+                href={`tel:${PHONE}`}
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-accent px-3 py-3 text-center text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:shadow-soft sm:px-5 sm:text-base"
+              >
+                <Phone className="h-4 w-4 shrink-0" /> {t(T.call)}
               </a>
             </div>
           </div>
-          <div className="reveal overflow-hidden rounded-3xl border border-border shadow-soft" style={{ transitionDelay: "150ms" }}>
-            <iframe title="Guvella location" src={EMBED} className="h-80 w-full md:h-full md:min-h-96" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div
+            className="reveal overflow-hidden rounded-3xl border border-border shadow-soft"
+            style={{ transitionDelay: "150ms" }}
+          >
+            <iframe
+              title="Guvella location"
+              src={EMBED}
+              className="h-80 w-full md:h-full md:min-h-96"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>
 
-      <footer className="px-5 py-10 text-center text-sm text-muted-foreground">
-        <Leaf className="mx-auto mb-2 h-5 w-5 text-primary" />
-        <span className="font-display text-lg text-primary">Guvella</span> · جوفيلا · <span dir="ltr">{PHONE}</span>
+      <footer className="bg-background px-5 py-12 text-center">
+        <img
+          src={logoAsset.url}
+          alt={t(T.logo)}
+          className="mx-auto h-36 w-36 rounded-full object-contain md:h-44 md:w-44"
+        />
+        <p className="mt-4 font-brand text-2xl text-primary">
+          Guvella <span className="font-sans text-lg">· جوفيلا</span>
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">{t(T.tagline)}</p>
       </footer>
     </main>
   );
