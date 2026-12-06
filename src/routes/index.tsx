@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { menu, compactHours, sizes, PHONE, INSTAGRAM, type L } from "@/lib/menu";
 import shopAsset from "@/assets/guvella-shop.png.asset.json";
 import logoAsset from "@/assets/guvella-logo.png.asset.json";
+import promoAsset from "@/assets/guvella-winter-promo.png.asset.json";
 
 const MAPS_URL =
   "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
@@ -81,6 +82,19 @@ const T = {
   madeFresh: { en: "Made fresh", ar: "طازج يوميًا" },
   skipMenu: { en: "Skip menu", ar: "تخطي المنيو" },
   backTop: { en: "Back to top", ar: "العودة للأعلى" },
+  promoLabel: { en: "New this season", ar: "جديد هذا الموسم" },
+  promoTitle: { en: "#Guvella_Winter_2026", ar: "#شتاء_جوفيلا_٢٠٢٦" },
+  promoText: {
+    en: "Our winter special is here: velvety ice cream piled high with chocolate curls and cocoa. Made in Jubail, with love.",
+    ar: "عرض الشتاء وصل: آيس كريم ناعم مع رقائق الشوكولاتة والكاكاو. صُنع في الجبيل، بكل حب.",
+  },
+  promoAlt: {
+    en: "Guvella winter 2026 ice cream topped with chocolate curls",
+    ar: "آيس كريم شتاء جوفيلا ٢٠٢٦ مع رقائق الشوكولاتة",
+  },
+  promoCta: { en: "Ask for it in store", ar: "اطلبه من المحل" },
+  openMenu: { en: "Open navigation", ar: "فتح القائمة" },
+  closeMenu: { en: "Close navigation", ar: "إغلاق القائمة" },
   menuShortcuts: { en: "Menu scroll shortcuts", ar: "اختصارات تصفح المنيو" },
 } satisfies Record<string, L>;
 
@@ -128,6 +142,25 @@ const desktopColumns = [
   [1, 3, 4, 5, 7],
 ];
 
+const tileColors = ["green", "pink", "sun", "pink", "green", "sun", "pink"] as const;
+
+function BrandTiles({ size = "sm" }: { size?: "sm" | "lg" }) {
+  return (
+    <span dir="ltr" className={`brand-tiles brand-tiles-${size}`} aria-label="Guvella" role="img">
+      {"guvella".split("").map((ch, k) => (
+        <span
+          key={k}
+          aria-hidden="true"
+          className={`brand-tile tile-${tileColors[k]}`}
+          style={{ animationDelay: `${k * 70}ms` }}
+        >
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function useReveal(dep: unknown) {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal:not(.in)");
@@ -150,6 +183,23 @@ function Index() {
   const headerRef = useRef<HTMLElement>(null);
   const sectionNavRef = useRef<HTMLElement>(null);
   const categoryRef = useRef<HTMLElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const firstActive = activeCategories[0];
+
+  useEffect(() => {
+    if (activeSection !== "menu" || firstActive === undefined) return;
+    const nav = categoryRef.current;
+    const tab = nav?.querySelector<HTMLElement>(`[data-cat="${firstActive}"]`);
+    if (!nav || !tab) return;
+    const navRect = nav.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    if (tabRect.left < navRect.left + 8 || tabRect.right > navRect.right - 8) {
+      nav.scrollBy({
+        left: tabRect.left - navRect.left - (navRect.width - tabRect.width) / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [firstActive, activeSection, lang]);
 
   useEffect(() => {
     let frame = 0;
@@ -238,14 +288,14 @@ function Index() {
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 sm:flex sm:justify-between">
           <a
             href="#home"
-            className={`min-w-0 truncate text-primary ${lang === "en" ? "font-brand text-3xl" : "font-display text-2xl"}`}
+            className={`min-w-0 text-primary ${lang === "en" ? "" : "truncate font-display text-2xl"}`}
           >
-            {t(T.name)}
+            {lang === "en" ? <BrandTiles /> : t(T.name)}
           </a>
           <nav
             ref={sectionNavRef}
             aria-label={lang === "en" ? "Page sections" : "أقسام الصفحة"}
-            className="page-navigation fixed left-1/2 top-[calc(var(--header-height)+12px)] z-40 flex -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-border bg-background/95 p-1.5 shadow-soft backdrop-blur-md sm:static sm:z-auto sm:translate-x-0 sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
+            className="page-navigation hidden items-center gap-3 sm:flex"
           >
             {(
               [
@@ -309,7 +359,53 @@ function Index() {
                 <Instagram />
               </a>
             </Button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-pages"
+              aria-label={mobileOpen ? t(T.closeMenu) : t(T.openMenu)}
+              data-open={mobileOpen}
+              className="burger grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft transition hover:scale-105 active:scale-95 sm:hidden"
+            >
+              <span className="burger-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
           </div>
+        </div>
+        <div
+          id="mobile-pages"
+          data-open={mobileOpen}
+          className="mobile-pages absolute inset-x-4 top-full mt-2 sm:hidden"
+          inert={!mobileOpen}
+        >
+          <nav
+            aria-label={lang === "en" ? "Pages" : "الصفحات"}
+            className="flex flex-col gap-1 rounded-3xl border border-border bg-card/95 p-2 shadow-soft backdrop-blur-md"
+          >
+            {(
+              [
+                ["home", T.home, "tile-green"],
+                ["menu", T.menu, "tile-pink"],
+                ["visit", T.visit, "tile-sun"],
+              ] as const
+            ).map(([id, label, dot], k) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMobileOpen(false)}
+                aria-current={activeSection === id ? "location" : undefined}
+                className={`mobile-page-link flex items-center gap-3 rounded-2xl px-4 py-3 font-bold transition hover:bg-muted ${activeSection === id ? "bg-muted text-primary" : ""}`}
+                style={{ transitionDelay: mobileOpen ? `${k * 60 + 60}ms` : "0ms" }}
+              >
+                <span className={`h-2.5 w-2.5 rounded-full ${dot}`} aria-hidden="true" />
+                {t(label)}
+              </a>
+            ))}
+          </nav>
         </div>
       </header>
 
@@ -334,9 +430,9 @@ function Index() {
               <MapPin className="h-4 w-4 shrink-0 text-accent" /> {t(T.location)}
             </p>
             <h1
-              className={`mt-5 text-primary animate-rise [animation-delay:.12s] ${lang === "en" ? "brand-word font-brand text-[clamp(4.8rem,10vw,8.5rem)] leading-[.9]" : "font-display text-7xl leading-none md:text-9xl"}`}
+              className={`mt-5 text-primary animate-rise [animation-delay:.12s] ${lang === "en" ? "" : "font-display text-7xl leading-none md:text-9xl"}`}
             >
-              {t(T.name)}
+              {lang === "en" ? <BrandTiles size="lg" /> : t(T.name)}
             </h1>
             <p className="mt-3 text-3xl text-accent animate-rise [animation-delay:.24s]">
               {lang === "en" ? "جوفيلا" : "Guvella"}
@@ -412,13 +508,38 @@ function Index() {
                   className="flex items-center gap-12 font-display text-xl md:gap-16 md:text-2xl"
                 >
                   <span>{t(item)}</span>
-                  <Sparkles aria-hidden="true" className="h-5 w-5 text-accent" />
+                  <Sparkles aria-hidden="true" className="h-5 w-5 text-sun" />
                 </span>
               ))}
             </div>
           ))}
         </div>
       </div>
+
+      <section aria-labelledby="promo-title" className="mx-auto max-w-6xl px-5 pt-14">
+        <div className="reveal promo-card group grid overflow-hidden rounded-[2rem] border border-border bg-promo text-promo-foreground shadow-soft md:grid-cols-[1.1fr_1fr]">
+          <div className="flex min-w-0 flex-col justify-center gap-4 p-7 md:p-10">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
+              <Sparkles className="h-3.5 w-3.5" /> {t(T.promoLabel)}
+            </span>
+            <h2 id="promo-title" className="font-display text-[1.7rem] leading-tight [overflow-wrap:anywhere] sm:text-3xl md:text-5xl" dir={lang === "ar" ? "rtl" : "ltr"}>
+              {t(T.promoTitle)}
+            </h2>
+            <p className="max-w-md opacity-85">{t(T.promoText)}</p>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-sm font-bold text-pink-foreground transition group-hover:-translate-y-0.5">
+              <IceCreamCone className="h-4 w-4" /> {t(T.promoCta)}
+            </span>
+          </div>
+          <div className="relative min-h-64 overflow-hidden md:min-h-80">
+            <img
+              src={promoAsset.url}
+              alt={t(T.promoAlt)}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-[center_70%] transition duration-1000 group-hover:scale-105"
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid gap-6 md:grid-cols-3">
@@ -428,7 +549,9 @@ function Index() {
               className="reveal group rounded-3xl border border-border bg-card p-8 transition duration-500 hover:-translate-y-2 hover:shadow-soft"
               style={{ transitionDelay: `${k * 120}ms` }}
             >
-              <Icon className="h-10 w-10 text-accent transition duration-500 group-hover:rotate-12 group-hover:scale-110" />
+              <Icon
+                className={`h-10 w-10 transition duration-500 group-hover:rotate-12 group-hover:scale-110 ${["text-primary", "text-pink", "text-sun"][k]}`}
+              />
               <h3 className="mt-6 font-display text-2xl">{t(title)}</h3>
               <p className="mt-2 text-muted-foreground">{t(d)}</p>
             </div>
@@ -454,6 +577,7 @@ function Index() {
                 className={`category-tab shrink-0 rounded-full px-4 ${activeCategories.includes(k) && activeSection === "menu" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-transparent hover:border-primary hover:bg-primary/10 hover:text-primary"}`}
               >
                 <a
+                  data-cat={k}
                   href={`#sec-${k}`}
                   aria-current={
                     activeCategories.includes(k) && activeSection === "menu"
@@ -493,7 +617,7 @@ function Index() {
                               {g.prices.map(([sz, p]) => (
                                 <span
                                   key={sz}
-                                  className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-accent"
+                                  className="rounded-full bg-sun/30 px-3 py-1 text-xs font-bold text-foreground"
                                 >
                                   {sizes[sz][lang] && `${sizes[sz][lang]} · `}
                                   {p} {t(T.sar)}
