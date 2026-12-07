@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Smooth card hover and menu shortcut exit animations
+- [x] Refine seasonal banner, fit hero lettering, and refresh footer
+- [x] Verify visual changes at mobile and desktop sizes in both languages
+
 - [x] English/Arabic navigation switch and Guvella name
 - [x] Menu from supplied image
 - [x] Phone and weekly hours

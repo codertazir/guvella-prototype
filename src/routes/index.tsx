@@ -427,7 +427,7 @@ function Index() {
           key={lang}
           className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)]"
         >
-          <div className="min-w-0">
+          <div className="hero-copy min-w-0">
             <p className="flex items-center gap-2 text-sm font-bold tracking-[0.16em] text-muted-foreground animate-rise">
               <MapPin className="h-4 w-4 shrink-0 text-accent" /> {t(T.location)}
             </p>
@@ -470,6 +470,9 @@ function Index() {
               <img
                 src={shopAsset.url}
                 alt={t(T.shopPhoto)}
+                width={1536}
+                height={1024}
+                fetchPriority="high"
                 className="absolute inset-0 h-full w-full object-cover object-center transition duration-1000 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-transparent to-transparent" />
@@ -519,13 +522,17 @@ function Index() {
       </div>
 
       <section aria-labelledby="promo-title" className="mx-auto max-w-6xl px-5 pt-14">
-        <div className="reveal promo-card group grid overflow-hidden rounded-[2rem] border border-border bg-promo text-promo-foreground shadow-soft md:grid-cols-[1.1fr_1fr]">
-          <div className="flex min-w-0 flex-col justify-center gap-4 p-7 md:p-10">
+        <div className="reveal promo-card group relative isolate grid overflow-hidden rounded-[2rem] border border-border text-primary-foreground shadow-soft md:grid-cols-[1.1fr_1fr]">
+          <img src={promoAsset.url} alt="" aria-hidden="true" loading="lazy" width={1024} height={1536} className="promo-backdrop absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-foreground/65" />
+          <div className="relative flex min-w-0 flex-col justify-center gap-4 p-7 md:p-10">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
               <Sparkles className="h-3.5 w-3.5" /> {t(T.promoLabel)}
             </span>
             <h2 id="promo-title" className="font-display text-[1.7rem] leading-tight [overflow-wrap:anywhere] sm:text-3xl md:text-5xl" dir={lang === "ar" ? "rtl" : "ltr"}>
-              {t(T.promoTitle)}
+              {t(T.promoTitle).slice(0, t(T.promoTitle).lastIndexOf("_") + 1)}
+              <br />
+              {t(T.promoTitle).slice(t(T.promoTitle).lastIndexOf("_") + 1)}
             </h2>
             <p className="max-w-md opacity-85">{t(T.promoText)}</p>
             <Button asChild className="w-fit rounded-full bg-pink text-pink-foreground hover:bg-pink/90">
@@ -548,14 +555,16 @@ function Index() {
           {features.map(({ icon: Icon, t: title, d }, k) => (
             <div
               key={title.en}
-              className="reveal group rounded-3xl border border-border bg-card p-8 transition duration-500 hover:-translate-y-2 hover:shadow-soft"
+              className="reveal"
               style={{ transitionDelay: `${k * 120}ms` }}
             >
+              <div className="feature-card group h-full rounded-3xl border border-border bg-card p-8">
               <Icon
                 className={`h-10 w-10 transition duration-500 group-hover:rotate-12 group-hover:scale-110 ${["text-primary", "text-pink", "text-sun"][k]}`}
               />
               <h3 className="mt-6 font-display text-2xl">{t(title)}</h3>
               <p className="mt-2 text-muted-foreground">{t(d)}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -662,12 +671,14 @@ function Index() {
         </div>
       </section>
 
-      {activeSection === "menu" && (
         <nav
           aria-label={t(T.menuShortcuts)}
-          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
+          aria-hidden={activeSection !== "menu"}
+          inert={activeSection !== "menu"}
+          data-visible={activeSection === "menu"}
+          className="menu-shortcuts fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
         >
-          <div className="flex max-w-[calc(100vw-24px)] items-center gap-1 rounded-full border border-border bg-background/95 p-1.5 shadow-soft backdrop-blur-md animate-rise">
+          <div className="flex max-w-[calc(100vw-24px)] items-center gap-1 rounded-full border border-border bg-background/95 p-1.5 shadow-soft backdrop-blur-md">
             <Button
               asChild
               variant="ghost"
@@ -691,7 +702,6 @@ function Index() {
             </Button>
           </div>
         </nav>
-      )}
 
       <section id="visit" className="page-section bg-secondary px-5 py-20">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
@@ -763,16 +773,34 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-background px-5 py-12 text-center">
-        <img
-          src={logoAsset.url}
-          alt={t(T.logo)}
-          className="mx-auto h-36 w-36 rounded-full object-contain md:h-44 md:w-44"
-        />
-        <p className="mt-4 font-brand text-2xl text-primary">
-          Guvella <span className="font-sans text-lg">· جوفيلا</span>
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">{t(T.tagline)}</p>
+      <footer className="site-footer relative overflow-hidden border-t border-border bg-background px-5 pb-6 pt-12">
+        <div aria-hidden="true" className="absolute -end-16 -top-16 h-52 w-52 rounded-full bg-sun/20 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="reveal flex flex-col items-center justify-between gap-8 pb-10 text-center sm:flex-row sm:text-start">
+            <div className="flex flex-col items-center gap-5 sm:flex-row">
+              <a href="#home" className="footer-logo shrink-0 rounded-full" aria-label={t(T.home)}>
+                <img src={logoAsset.url} alt={t(T.logo)} loading="lazy" width={144} height={144} className="h-28 w-28 rounded-full border border-border object-contain sm:h-36 sm:w-36" />
+              </a>
+              <div>
+                <p className="font-brand text-3xl text-primary">Guvella <span className="font-sans text-xl">· جوفيلا</span></p>
+                <p className="mt-2 text-muted-foreground">{t(T.tagline)}</p>
+                <p className="mt-3 flex items-center justify-center gap-2 text-sm text-primary sm:justify-start"><MapPin className="h-4 w-4" />{t(T.location)}</p>
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-5 sm:items-end">
+              <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="footer-social inline-flex items-center gap-2 rounded-full border border-pink/40 bg-secondary px-5 py-3 font-bold text-secondary-foreground"><Instagram className="h-4 w-4" /><span dir="ltr">@guvella.sa</span></a>
+              <nav aria-label={lang === "en" ? "Footer navigation" : "روابط التذييل"} className="flex gap-6 text-sm font-bold">
+                <a href="#home" className="section-link py-2">{t(T.home)}</a>
+                <a href="#menu" className="section-link py-2">{t(T.menu)}</a>
+                <a href="#visit" className="section-link py-2">{t(T.visit)}</a>
+              </nav>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:justify-between">
+            <p>© Guvella · جوفيلا</p>
+            <p className="flex items-center gap-3"><span aria-hidden="true" className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-primary" /><span className="h-2 w-2 rounded-full bg-pink" /><span className="h-2 w-2 rounded-full bg-sun" /></span>{t(T.fresh)}</p>
+          </div>
+        </div>
       </footer>
     </main>
   );
