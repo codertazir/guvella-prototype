@@ -11,6 +11,11 @@
 - [x] Refresh hero with shop photography and sign-inspired Guvella lettering
 - [x] Expand the moving strip and unify menu category colors
 - [x] Move Milk Shakes to the right and add floating menu scroll controls
-- [x] Separate mobile section navigation into a floating pill
+- [x] Replace mobile navigation pill with an animated circular menu button
 - [x] Align visit actions, simplify footer and add a sharp Guvella logo
 - [x] Verify desktop, mobile, Arabic, navigation and menu scrolling
+
+- [x] Add sign-inspired colored lettering and pink/yellow accents
+- [x] Add bilingual winter promo banner after the strip
+- [x] Automatically reveal active category tabs
+- [x] Verify mobile navigation and desktop/mobile promo layouts

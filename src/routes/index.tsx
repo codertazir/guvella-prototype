@@ -85,14 +85,14 @@ const T = {
   promoLabel: { en: "New this season", ar: "جديد هذا الموسم" },
   promoTitle: { en: "#Guvella_Winter_2026", ar: "#شتاء_جوفيلا_٢٠٢٦" },
   promoText: {
-    en: "Our winter special is here: velvety ice cream piled high with chocolate curls and cocoa. Made in Jubail, with love.",
-    ar: "عرض الشتاء وصل: آيس كريم ناعم مع رقائق الشوكولاتة والكاكاو. صُنع في الجبيل، بكل حب.",
+    en: "Guvella winter 2026. Made in Jubail, with love.",
+    ar: "شتاء جوفيلا ٢٠٢٦. صُنع في الجبيل، بكل حب.",
   },
   promoAlt: {
     en: "Guvella winter 2026 ice cream topped with chocolate curls",
     ar: "آيس كريم شتاء جوفيلا ٢٠٢٦ مع رقائق الشوكولاتة",
   },
-  promoCta: { en: "Ask for it in store", ar: "اطلبه من المحل" },
+  promoCta: { en: "Visit Guvella", ar: "زوروا جوفيلا" },
   openMenu: { en: "Open navigation", ar: "فتح القائمة" },
   closeMenu: { en: "Close navigation", ar: "إغلاق القائمة" },
   menuShortcuts: { en: "Menu scroll shortcuts", ar: "اختصارات تصفح المنيو" },
@@ -196,7 +196,7 @@ function Index() {
     if (tabRect.left < navRect.left + 8 || tabRect.right > navRect.right - 8) {
       nav.scrollBy({
         left: tabRect.left - navRect.left - (navRect.width - tabRect.width) / 2,
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
     }
   }, [firstActive, activeSection, lang]);
@@ -320,7 +320,7 @@ function Index() {
               </Button>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div dir="ltr" className="flex shrink-0 items-center gap-2">
             <div
               dir="ltr"
               className="relative flex rounded-full border border-border bg-card p-1 text-sm"
@@ -359,21 +359,23 @@ function Index() {
                 <Instagram />
               </a>
             </Button>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-pages"
               aria-label={mobileOpen ? t(T.closeMenu) : t(T.openMenu)}
               data-open={mobileOpen}
-              className="burger grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft transition hover:scale-105 active:scale-95 sm:hidden"
+              className="burger grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft transition hover:scale-105 hover:bg-primary hover:text-primary-foreground active:scale-95 sm:hidden"
             >
               <span className="burger-lines" aria-hidden="true">
                 <span />
                 <span />
                 <span />
               </span>
-            </button>
+            </Button>
           </div>
         </div>
         <div
@@ -526,9 +528,9 @@ function Index() {
               {t(T.promoTitle)}
             </h2>
             <p className="max-w-md opacity-85">{t(T.promoText)}</p>
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-sm font-bold text-pink-foreground transition group-hover:-translate-y-0.5">
-              <IceCreamCone className="h-4 w-4" /> {t(T.promoCta)}
-            </span>
+            <Button asChild className="w-fit rounded-full bg-pink text-pink-foreground hover:bg-pink/90">
+              <a href="#visit"><IceCreamCone className="h-4 w-4" /> {t(T.promoCta)}</a>
+            </Button>
           </div>
           <div className="relative min-h-64 overflow-hidden md:min-h-80">
             <img
