@@ -421,7 +421,7 @@ function Index() {
         />
         <div
           aria-hidden="true"
-          className="absolute -end-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          className="absolute -end-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-sun/20 blur-3xl"
         />
         <div
           key={lang}
@@ -524,7 +524,7 @@ function Index() {
       <section aria-labelledby="promo-title" className="mx-auto max-w-6xl px-5 pt-14">
         <div className="reveal promo-card group relative isolate grid overflow-hidden rounded-[2rem] border border-border text-primary-foreground shadow-soft md:grid-cols-[1.1fr_1fr]">
           <img src={promoAsset.url} alt="" aria-hidden="true" loading="lazy" width={1024} height={1536} className="promo-backdrop absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-foreground/65" />
+          <div aria-hidden="true" className="promo-tint absolute inset-0 -z-10" />
           <div className="relative flex min-w-0 flex-col justify-center gap-4 p-7 md:p-10">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
               <Sparkles className="h-3.5 w-3.5" /> {t(T.promoLabel)}
@@ -539,7 +539,7 @@ function Index() {
               <a href="#visit"><IceCreamCone className="h-4 w-4" /> {t(T.promoCta)}</a>
             </Button>
           </div>
-          <div className="relative min-h-64 overflow-hidden md:min-h-80">
+          <div className="promo-picture relative min-h-64 overflow-hidden md:min-h-80">
             <img
               src={promoAsset.url}
               alt={t(T.promoAlt)}
@@ -558,7 +558,7 @@ function Index() {
               className="reveal"
               style={{ transitionDelay: `${k * 120}ms` }}
             >
-              <div className="feature-card group h-full rounded-3xl border border-border bg-card p-8">
+              <div data-tone={tileColors[k]} className="feature-card group h-full rounded-3xl border border-border bg-card p-8">
               <Icon
                 className={`h-10 w-10 transition duration-500 group-hover:rotate-12 group-hover:scale-110 ${["text-primary", "text-pink", "text-sun"][k]}`}
               />
@@ -623,7 +623,7 @@ function Index() {
                       )}
                       <div className="mt-4 space-y-5">
                         {s.groups.map((g, gi) => (
-                          <div key={gi} className="border-s-2 border-primary/30 ps-4">
+                          <div key={gi} className="border-s-2 border-pink/40 ps-4">
                             <div className="mb-2 flex flex-wrap gap-2">
                               {g.prices.map(([sz, p]) => (
                                 <span
@@ -718,7 +718,7 @@ function Index() {
                 </a>
               </li>
             </ul>
-            <div className="mt-6 rounded-2xl bg-card p-5">
+            <div className="mt-6 rounded-2xl border border-sun/50 bg-sun/20 p-5">
               <p className="mb-3 flex items-center gap-2 font-bold">
                 <Clock className="h-5 w-5 text-accent" /> {t(T.hours)}
               </p>
@@ -736,7 +736,7 @@ function Index() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="col-span-2 w-full rounded-full bg-card"
+                className="col-span-2 w-full rounded-full border-pink/40 bg-pink/20 hover:bg-pink/30"
               >
                 <a href={INSTAGRAM} target="_blank" rel="noreferrer">
                   <Instagram /> @guvella.sa
@@ -752,7 +752,7 @@ function Index() {
               </a>
               <a
                 href={`tel:${PHONE}`}
-                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-accent px-3 py-3 text-center text-sm font-bold text-accent-foreground transition hover:-translate-y-0.5 hover:shadow-soft sm:px-5 sm:text-base"
+                className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full bg-sun px-3 py-3 text-center text-sm font-bold text-sun-foreground transition hover:-translate-y-0.5 hover:shadow-soft sm:px-5 sm:text-base"
               >
                 <Phone className="h-4 w-4 shrink-0" /> {t(T.call)}
               </a>
@@ -782,9 +782,9 @@ function Index() {
                 <img src={logoAsset.url} alt={t(T.logo)} loading="lazy" width={144} height={144} className="h-28 w-28 rounded-full border border-border object-contain sm:h-36 sm:w-36" />
               </a>
               <div>
-                <p className="font-brand text-3xl text-primary">Guvella <span className="font-sans text-xl">· جوفيلا</span></p>
+                <p className="flex flex-wrap items-center justify-center gap-3 text-primary sm:justify-start"><BrandTiles /><span className="font-sans text-xl">جوفيلا</span></p>
                 <p className="mt-2 text-muted-foreground">{t(T.tagline)}</p>
-                <p className="mt-3 flex items-center justify-center gap-2 text-sm text-primary sm:justify-start"><MapPin className="h-4 w-4" />{t(T.location)}</p>
+                <a href={MAPS_URL} target="_blank" rel="noreferrer" className="mt-3 flex items-center justify-center gap-2 text-sm text-primary transition hover:text-secondary-foreground hover:underline sm:justify-start"><MapPin className="h-4 w-4" />{t(T.location)}</a>
               </div>
             </div>
             <div className="flex flex-col items-center gap-5 sm:items-end">

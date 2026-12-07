@@ -36,3 +36,5 @@ use the editor.
 - Promo banners use uploaded posters via lovable-assets; bilingual copy lives in the page's T dictionary.
 - Keep scroll shortcuts mounted with visibility transitions and inert hidden controls so entrance and exit animate without invisible keyboard targets.
 - Size hero letter tiles against their text container rather than the viewport so they cannot overlap the photo in split layouts.
+- Include shadow and color transitions in reveal styles so revealed cards retain smooth hover effects.
+- Reuse BrandTiles for sign-style lettering and blend promo photography with direction-aware masks for both languages.
