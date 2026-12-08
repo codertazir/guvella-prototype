@@ -225,7 +225,7 @@ function Index() {
             })
             .at(-1);
       setActiveSection(section ?? "home");
-      const mobileNavClearance = window.innerWidth < 640 ? sectionNavHeight + 12 : 0;
+      const mobileNavClearance = window.innerWidth < 640 ? sectionNavHeight : 0;
       setActiveCategories(
         menu.flatMap((_, k) => {
           const rect = document.getElementById(`sec-${k}`)?.getBoundingClientRect();
