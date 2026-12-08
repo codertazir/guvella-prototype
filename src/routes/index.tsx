@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { menu, compactHours, sizes, PHONE, INSTAGRAM, type L } from "@/lib/menu";
-import shopAsset from "@/assets/guvella-shop.png.asset.json";
-import logoAsset from "@/assets/guvella-logo.png.asset.json";
-import promoAsset from "@/assets/guvella-winter-promo.png.asset.json";
+import shopAsset from "@/assets/guvella-shop.png";
+import logoAsset from "@/assets/guvella-logo.png";
+import promoAsset from "@/assets/guvella-winter-promo.png";
 
 const MAPS_URL =
   "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
@@ -468,7 +468,7 @@ function Index() {
             />
             <div className="hero-photo relative min-h-[430px] overflow-hidden rounded-[2.5rem] border border-border bg-secondary shadow-soft md:min-h-[560px]">
               <img
-                src={shopAsset.url}
+                src={shopAsset}
                 alt={t(T.shopPhoto)}
                 width={1536}
                 height={1024}
@@ -487,7 +487,7 @@ function Index() {
               </div>
             </div>
             <div className="absolute -bottom-8 -start-3 h-32 w-32 rounded-full border-8 border-background bg-card shadow-soft md:-start-10 md:h-40 md:w-40 animate-floaty">
-              <img src={logoAsset.url} alt="" className="h-full w-full rounded-full object-cover" />
+              <img src={logoAsset} alt="" className="h-full w-full rounded-full object-cover" />
             </div>
             <div className="absolute -top-5 start-6 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-primary shadow-soft">
               <Sparkles className="h-4 w-4 text-accent" /> {t(T.madeFresh)}
@@ -523,7 +523,7 @@ function Index() {
 
       <section aria-labelledby="promo-title" className="mx-auto max-w-6xl px-5 pt-14">
         <div className="reveal promo-card group relative isolate grid overflow-hidden rounded-[2rem] border border-border text-primary-foreground shadow-soft md:grid-cols-[1.1fr_1fr]">
-          <img src={promoAsset.url} alt="" aria-hidden="true" loading="lazy" width={1024} height={1536} className="promo-backdrop absolute inset-0 -z-20 h-full w-full object-cover" />
+          <img src={promoAsset} alt="" aria-hidden="true" loading="lazy" width={1024} height={1536} className="promo-backdrop absolute inset-0 -z-20 h-full w-full object-cover" />
           <div aria-hidden="true" className="promo-tint absolute inset-0 -z-10" />
           <div className="relative flex min-w-0 flex-col justify-center gap-4 p-7 md:p-10">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
@@ -541,7 +541,7 @@ function Index() {
           </div>
           <div className="promo-picture relative min-h-64 overflow-hidden md:min-h-80">
             <img
-              src={promoAsset.url}
+              src={promoAsset}
               alt={t(T.promoAlt)}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-[center_70%] transition duration-1000 group-hover:scale-105"
@@ -779,7 +779,7 @@ function Index() {
           <div className="reveal flex flex-col items-center justify-between gap-8 pb-10 text-center sm:flex-row sm:text-start">
             <div className="flex flex-col items-center gap-5 sm:flex-row">
               <a href="#home" className="footer-logo shrink-0 rounded-full" aria-label={t(T.home)}>
-                <img src={logoAsset.url} alt={t(T.logo)} loading="lazy" width={144} height={144} className="h-28 w-28 rounded-full border border-border object-contain sm:h-36 sm:w-36" />
+                <img src={logoAsset} alt={t(T.logo)} loading="lazy" width={144} height={144} className="h-28 w-28 rounded-full border border-border object-contain sm:h-36 sm:w-36" />
               </a>
               <div>
                 <p className="flex flex-wrap items-center justify-center gap-3 text-primary sm:justify-start"><BrandTiles /><span className="font-sans text-xl">جوفيلا</span></p>
