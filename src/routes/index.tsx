@@ -20,7 +20,7 @@ import logoAsset from "@/assets/guvella-logo.png";
 import promoAsset from "@/assets/guvella-winter-promo.png";
 
 const MAPS_URL =
-  "https://www.google.com/maps/place/?q=place_id:0x3e350fdbf2ce1d9f:0xb0066bebc6716e72";
+  "https://maps.app.goo.gl/LMEp9GEALVFdRHqK9";
 const EMBED = "https://www.google.com/maps?q=27.0972376,49.5724476&z=16&output=embed";
 
 export const Route = createFileRoute("/")({
